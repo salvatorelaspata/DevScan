@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - /Users:/host/Users:rw
+      - /home:/host/home:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - SCAN_PATHS=/host/Users,/host/home
+      - EXCLUDE_PATHS=node_modules,.git,dist,.next,build,target,.cache,Library,.Trash,Applications
+      - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped
